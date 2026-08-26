@@ -4,17 +4,17 @@
 
 ## About the Project
 
-PatientVault is a multi-platform Patient Monitoring System designed to simplify patient information management and monitoring operations.
+PatientVault is a multi-platform Patient Monitoring System designed to simplify patient admission, patient information management, patient monitoring, and service management.
 
-The system integrates a desktop application and a React Native mobile application through Spring Boot REST APIs, with SQL Server as the centralized database.
+The system integrates a PowerBuilder desktop application and a React Native mobile application through Spring Boot REST APIs, with SQL Server as the centralized database.
 
-The application provides a centralized platform for managing patient information, monitoring patient details, maintaining medical records, and accessing patient-related information efficiently through desktop and mobile platforms.
+The application provides a centralized platform for managing patient admissions, patient details, vital information, patient services, and reports across desktop and mobile platforms.
 
 ---
 
 ## Project Objective
 
-The main objective of PatientVault is to improve patient information management and monitoring by providing a centralized system for storing, accessing, and updating patient-related information.
+The main objective of PatientVault is to provide a centralized system for managing and monitoring patient-related information efficiently.
 
 The system helps reduce manual data handling, improve workflow efficiency, and provide easy access to patient information through both desktop and mobile applications.
 
@@ -30,7 +30,7 @@ The system helps reduce manual data handling, improve workflow efficiency, and p
 | Backend | Spring Boot |
 | APIs | REST APIs |
 | Database | SQL Server |
-| Database Tool | SQL Server Management Studio |
+| Database Management | SQL Server Management Studio |
 | API Testing | Postman |
 | Mobile Runtime | Expo Go |
 | Development Tool | Visual Studio Code |
@@ -44,38 +44,46 @@ The system helps reduce manual data handling, improve workflow efficiency, and p
 - User Login
 - User Authentication
 - Role-based Access
-- Secure User Access
+
+### Patient Admission
+
+- New Patient Admission
+- Admission Entry
+- Admission List Management
+- Admission Status Tracking
+- Admission Details Management
 
 ### Patient Management
 
 - Patient Registration
 - Patient Information Management
-- Patient Details Management
+- Patient List Management
+- Patient Details Viewing
 - Patient Record Tracking
-- Patient Status Management
 
 ### Patient Monitoring
 
-- Patient Monitoring
-- Patient Information Tracking
-- Patient Health Data Management
-- Patient Status Updates
-- Patient History Tracking
+- Patient Vital Information
+- Temperature Monitoring
+- Blood Pressure Monitoring
+- Pulse Monitoring
+- Weight Monitoring
+- Vital Information Tracking
 
-### Medical Information Management
+### Patient Service Management
 
-- Medical Information Recording
-- Medical History Management
-- Patient Medical Record Updates
-- Health Information Tracking
+- Patient Service Entry
+- Service Details Management
+- Service Tracking
+- Service Status Management
+- Service Cost Management
 
-### Service Management
+### Report Management
 
-- Service Creation
-- Service Request Management
-- Patient-related Service Tracking
-- Service Status Updates
-- Pending and Completed Service Tracking
+- Admission Reports
+- Patient Admission Details
+- Patient Service Details
+- Report Generation
 
 ### Data Management
 
@@ -91,51 +99,51 @@ The system helps reduce manual data handling, improve workflow efficiency, and p
 
 ### Desktop Application
 
-The desktop application is developed using **PowerBuilder** and is used for managing patient information and monitoring operations.
+The desktop application is developed using **PowerBuilder** and provides patient admission management and report generation functionalities.
 
 ### Mobile Application
 
 The mobile application is developed using **React Native** and runs using **Expo Go**.
 
-The mobile application allows users to access and update patient-related information from mobile devices.
+The mobile application allows users to manage patient admissions, view patient information, monitor patient vitals, and manage patient services from mobile devices.
 
 ---
 
-## Screenshots
+# Screenshots
 
 ## Mobile Application
 
-### Login
+### Login Screen
 
 <img src="./images/Login.jpeg" alt="Login Screen" width="300">
 
-### Dashboard
+### Admission List
 
-<img src="./images/Dashboard%20Screen.jpeg" alt="Dashboard Screen" width="300">
+<img src="./images/Admission%20List.jpeg" alt="Admission List Screen" width="300">
 
-### Patient Management
+### Patient List
 
-<img src="./images/Patient%20Screen.jpeg" alt="Patient Management Screen" width="300">
+<img src="./images/Patient%20List.jpeg" alt="Patient List Screen" width="300">
 
-### Patient Monitoring
+### Patient Monitoring - Vitals
 
-<img src="./images/Monitoring%20Screen.jpeg" alt="Patient Monitoring Screen" width="300">
+<img src="./images/Vitals%20Screen.jpeg" alt="Patient Vitals Screen" width="300">
 
-### Patient Details
+### Patient Service
 
-<img src="./images/Patient%20Details.jpeg" alt="Patient Details Screen" width="300">
+<img src="./images/Service%20Screen.jpeg" alt="Patient Service Screen" width="300">
 
 ---
 
 ## Desktop Application
 
-### Patient Management
+### Admission Entry
 
-<img src="./images/Patient%20Management.png" alt="Patient Management Screen" width="800">
+<img src="./images/Admission%20Entry.png" alt="Admission Entry Screen" width="800">
 
-### Patient Report
+### Admission Report
 
-<img src="./images/Patient%20Report%20Screen.png" alt="Patient Report Screen" width="800">
+<img src="./images/Admission%20Report%20Screen.png" alt="Admission Report Screen" width="800">
 
 ---
 
@@ -148,7 +156,6 @@ The mobile application allows users to access and update patient-related informa
 +-------------+-------------+
               |
               | REST APIs
-              |
               v
 +---------------------------+
 |       Spring Boot         |
@@ -156,7 +163,6 @@ The mobile application allows users to access and update patient-related informa
 +-------------+-------------+
               |
               | Database Connection
-              |
               v
 +---------------------------+
 |        SQL Server         |
@@ -171,3 +177,156 @@ The mobile application allows users to access and update patient-related informa
 |        Application        |
 |         Expo Go           |
 +---------------------------+
+```
+
+---
+
+# Application Flow
+
+```text
+                    +----------------+
+                    |      User      |
+                    +-------+--------+
+                            |
+              +-------------+-------------+
+              |                           |
+              v                           v
+    +-------------------+       +-------------------+
+    |   Desktop App     |       |   Mobile App      |
+    |   PowerBuilder    |       |   React Native    |
+    +---------+---------+       +---------+---------+
+              |                           |
+              +-------------+-------------+
+                            |
+                            | REST APIs
+                            v
+                  +-------------------+
+                  |    Spring Boot    |
+                  |      Backend      |
+                  +---------+---------+
+                            |
+                            | Database Connection
+                            v
+                  +-------------------+
+                  |    SQL Server     |
+                  | Centralized DB     |
+                  +-------------------+
+```
+
+---
+
+# Backend Architecture
+
+```text
+React Native Mobile App
+          |
+          | HTTP Request
+          v
++----------------------+
+|   REST Controller    |
++----------+-----------+
+           |
+           v
++----------------------+
+|    Service Layer     |
++----------+-----------+
+           |
+           v
++----------------------+
+|  Repository / DAO    |
++----------+-----------+
+           |
+           v
++----------------------+
+|     SQL Server       |
++----------------------+
+           |
+           | Database Response
+           v
++----------------------+
+|    REST Response     |
++----------+-----------+
+           |
+           v
+React Native Mobile App
+```
+
+---
+
+# API Integration
+
+The desktop and mobile applications communicate with the Spring Boot backend using REST APIs.
+
+The backend handles operations such as:
+
+- User Authentication
+- Patient Admission
+- Patient Management
+- Patient Information
+- Patient Vital Information
+- Patient Service Management
+- Report-related Data
+- Database Operations
+
+---
+
+# API Testing
+
+The REST APIs are tested using **Postman**.
+
+Postman is used to verify API requests and responses for patient admission, patient information, patient monitoring, service management, and other backend operations.
+
+---
+
+# Database
+
+**SQL Server** is used as the centralized database for storing and managing patient-related information.
+
+The database manages information such as:
+
+- User Information
+- Patient Information
+- Admission Details
+- Patient Vital Information
+- Patient Service Details
+- Report-related Information
+
+---
+
+# Project Highlights
+
+- Multi-platform Patient Monitoring System
+- Desktop and Mobile Application Integration
+- React Native Mobile Application
+- PowerBuilder Desktop Application
+- Spring Boot REST API Backend
+- SQL Server Centralized Database
+- Patient Admission Management
+- Patient Information Management
+- Patient Vital Monitoring
+- Patient Service Management
+- Report Generation
+- REST API Integration
+- Centralized Data Management
+
+---
+
+# Development Tools
+
+- **Visual Studio Code** – Mobile Application Development
+- **React Native** – Mobile Application Development
+- **Expo Go** – Mobile Application Runtime
+- **Spring Boot** – Backend Development
+- **PowerBuilder** – Desktop Application Development
+- **SQL Server Management Studio** – Database Management
+- **Postman** – API Testing
+
+---
+
+# Conclusion
+
+PatientVault is a multi-platform Patient Monitoring System that provides an efficient solution for managing patient admissions, patient information, vital information, patient services, and reports.
+
+The system integrates a **PowerBuilder desktop application**, **React Native mobile application**, **Spring Boot REST APIs**, and **SQL Server database** to provide centralized and efficient patient information management.
+
+The project demonstrates the integration of desktop and mobile applications with a centralized backend and database using RESTful API architecture.
